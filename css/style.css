@@ -1,0 +1,314 @@
+/* ==========================================
+   CONFIGURACIÓN BASE Y VARIABLES
+   ========================================== */
+:root {
+    --bg-dark: #120c0a;       /* Fondo oscuro profundo texturizado */
+    --accent-orange: #ff5722; /* Color fuego activo */
+    --accent-gold: #d3b499;   /* El tono crema/tostado de tus imágenes */
+    --white: #ffffff;
+    --text-gray: #e0d7d5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   NAVBAR RESPONSIVE
+   ========================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: rgba(18, 12, 10, 0.95);
+    border-bottom: 1px solid rgba(211, 180, 153, 0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .logo {
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--white);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu a {
+    color: var(--text-gray);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-left: 30px;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    color: var(--accent-orange);
+}
+
+.nav-menu a.menu-highlight {
+    background: inline-block;
+    border: 1px solid var(--accent-gold);
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: var(--accent-gold);
+}
+
+.nav-menu a.menu-highlight:hover {
+    background-color: var(--accent-gold);
+    color: var(--bg-dark);
+}
+
+/* Botón menú móvil */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--white);
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
+/* ==========================================
+   HERO SECTION (SECCIÓN DE LA CARNE)
+   ========================================== */
+.hero-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 5% 50px 5%;
+    /* Fondo con degradado y la parrilla de fondo sutil */
+    background: linear-gradient(135deg, rgba(18,12,10,0.95) 40%, rgba(40,20,15,0.8) 100%),
+                url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-wrapper {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Lado texto */
+.hero-text-side h1 {
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 0.9;
+    text-transform: lowercase; /* Mantiene tu estilo "sabor" */
+    letter-spacing: -1px;
+    margin-bottom: 25px;
+}
+
+.hero-text-side h1 .highlight {
+    font-size: 5rem;
+    text-transform: uppercase; /* "IRRESISTIBLE" en mayúsculas grandes */
+    color: var(--accent-gold);
+    display: block;
+    letter-spacing: 2px;
+}
+
+.hero-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 4px solid var(--accent-orange);
+    padding: 20px 25px;
+    backdrop-filter: blur(8px);
+    border-radius: 0 16px 16px 0;
+    max-width: 550px;
+    margin-bottom: 35px;
+}
+
+.hero-card p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-gray);
+}
+
+.btn-cta {
+    background-color: var(--accent-orange);
+    color: var(--white);
+    padding: 15px 35px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 30px;
+    box-shadow: 0 5px 20px rgba(255, 87, 34, 0.4);
+    transition: transform 0.3s ease, background 0.3s ease;
+    display: inline-block;
+}
+
+.btn-cta:hover {
+    transform: translateY(-3px);
+    background-color: #e64a19;
+}
+
+/* Lado Imagen de la carne elegantemente flotando */
+.hero-image-side {
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.meat-board-container {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    transform: rotate(2deg); /* Le da ese ángulo dinámico de tu foto */
+    transition: transform 0.5s ease;
+}
+
+.meat-board-container:hover {
+    transform: rotate(0deg) scale(1.03); /* Se endereza suave al pasar el mouse */
+}
+
+.meat-image {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(211, 180, 153, 0.2);
+    display: block;
+}
+
+/* Brillo de brasas de fondo atrás de la carne */
+.fire-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,87,34,0.3) 0%, rgba(0,0,0,0) 70%);
+    top: 20px;
+    left: -20px;
+    z-index: -1;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+/* ==========================================
+   ESTADOS BASE PARA LAS ANIMACIONES (JS)
+   ========================================== */
+.animate-item {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Esta clase la añade JavaScript de forma secuencial */
+.animate-item.appear {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================
+   MEDIA QUERIES (RESPONSIVE COMPLETO)
+   ========================================== */
+@media (max-width: 992px) {
+    .hero-wrapper {
+        grid-template-columns: 1fr; /* Pasa a una sola columna */
+        text-align: center;
+    }
+    
+    .hero-text-side {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-text-side h1 {
+        font-size: 3.5rem;
+    }
+
+    .hero-text-side h1 .highlight {
+        font-size: 3.8rem;
+    }
+
+    .hero-card {
+        border-left: none;
+        border-top: 4px solid var(--accent-orange);
+        border-radius: 0 0 16px 16px;
+    }
+
+    .meat-board-container {
+        max-width: 380px;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Navbar de celular */
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 75px;
+        flex-direction: column;
+        background-color: rgba(18, 12, 10, 0.98);
+        width: 100%;
+        height: calc(100vh - 75px);
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        padding-top: 40px;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-menu a {
+        margin: 20px 0;
+        font-size: 1.2rem;
+        display: block;
+    }
+
+    /* Animación del botón hamburguesa */
+    .menu-toggle.open .bar:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    .menu-toggle.open .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-toggle.open .bar:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    .hero-text-side h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero-text-side h1 .highlight {
+        font-size: 3rem;
+    }
+}

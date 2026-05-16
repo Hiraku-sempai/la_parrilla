@@ -1,0 +1,424 @@
+/* ==========================================
+   VARIABLES Y ESTILOS GENERALES
+   ========================================== */
+:root {
+    --bg-dark: #120c0a;       /* Fondo profundo */
+    --bg-card: #e5cfbc;       /* Fondo crema/tostado de tus plantillas */
+    --bg-item-inner: #f4e6da;  /* Color interno de tarjeta para contraste */
+    --text-dark: #1a1512;     /* Texto legible oscuro */
+    --text-light: #ffffff;
+    --white: #ffffff;
+    --accent-orange: #ff5722; /* Color Fuego */
+    --accent-gold: #d3b499;   /* Detalle tostado original */
+    --whatsapp-green: #25d366;/* Color oficial de WhatsApp */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-light);
+    padding-bottom: 120px; /* Evita que la barra inferior tape contenido asado */
+    overflow-x: hidden;
+    
+}
+
+/* NAVBAR RESPONSIVE */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: rgba(18, 12, 10, 0.95);
+    border-bottom: 1px solid rgba(211, 180, 153, 0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .logo {
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+}
+
+.nav-menu {
+    display: flex;
+}
+
+.nav-menu a {
+    color: #e0d7d5;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-left: 30px;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    color: var(--accent-orange);
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-light);
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
+/* HEADER DEL MENÚ CON ANIMACIÓN NATIVA CSS */
+.menu-header {
+    text-align: center;
+    padding: 140px 20px 40px 20px;
+    background: linear-gradient(to bottom, rgba(40,20,15,0.4), rgba(18,12,10,1));
+}
+
+.menu-header h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.menu-header .highlight {
+    color: var(--accent-orange);
+}
+
+.menu-header p {
+    color: #bfaaa3;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 15px auto 0 auto;
+}
+
+/* Clases animadas fijas */
+.animate-title {
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: slideDown 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-subtitle {
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 0.4s;
+}
+
+@keyframes slideDown { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* GRIDS Y CONTENEDORES */
+.menu-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.category-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    border-left: 5px solid var(--accent-orange);
+    padding-left: 15px;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 35px;
+}
+
+/* TARJETAS PREMIUM */
+.menu-item-card {
+    background-color: var(--bg-card);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    color: var(--text-dark);
+    opacity: 0; /* JS activa la entrada fluida */
+    transform: translateY(30px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.6s ease;
+}
+
+.menu-item-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.menu-item-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(255,87,34,0.15);
+}
+
+.img-box {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.menu-item-card:hover .img-box img {
+    transform: scale(1.08);
+}
+
+.price-tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--text-dark);
+    color: var(--accent-gold);
+    padding: 6px 14px;
+    font-weight: 900;
+    border-radius: 30px;
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.card-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background-color: var(--bg-item-inner);
+}
+
+.card-info h3 {
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.card-info p {
+    font-size: 0.95rem;
+    color: #4a3f35;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+/* BOTÓN AGREGAR */
+.btn-add-cart {
+    background-color: var(--text-dark);
+    color: var(--white);
+    border: none;
+    padding: 12px 20px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-add-cart:hover {
+    background-color: var(--accent-orange);
+}
+
+.btn-add-cart:active {
+    transform: scale(0.97);
+}
+
+/* ==========================================
+   BARRA FLOTANTE REDISEÑADA CON DESPLEGABLE
+   ========================================== */
+.cart-floating-bar {
+    position: fixed;
+    bottom: -600px; /* Escondida más abajo para ocultar con margen el dropdown */
+    left: 0;
+    width: 100%;
+    background-color: rgba(26, 21, 18, 0.98);
+    backdrop-filter: blur(15px);
+    border-top: 3px solid var(--accent-orange);
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.6);
+    z-index: 999;
+    transition: bottom 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cart-floating-bar.show {
+    bottom: 0;
+}
+
+.cart-wrapper-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+
+.cart-info-text {
+    font-size: 1.05rem;
+    color: #f0e6df;
+}
+
+.arrow-icon {
+    color: var(--accent-gold);
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.cart-floating-bar.expanded .arrow-icon {
+    transform: rotate(180deg);
+}
+
+/* PANEL DESPLEGABLE DE PRODUCTOS */
+.cart-detail-dropdown {
+    max-height: 0;
+    overflow-y: auto;
+    transition: max-height 0.3s ease-out;
+}
+
+.cart-floating-bar.expanded .cart-detail-dropdown {
+    max-height: 200px;
+    padding: 15px 0;
+}
+
+.cart-items-list {
+    list-style: none;
+}
+
+/* FILAS DE CADA PRODUCTO EN LA LISTA */
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(211, 180, 153, 0.1);
+    font-size: 0.95rem;
+    color: #e0d7d5;
+}
+
+.item-details {
+    flex-grow: 1;
+}
+
+.item-row-price {
+    color: var(--accent-gold);
+    font-weight: 700;
+    margin-right: 20px;
+}
+
+/* BOTÓN DE ELIMINAR INDIVIDUAL */
+.btn-remove-item {
+    background: transparent;
+    border: none;
+    color: #ff5252;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.btn-remove-item:hover {
+    background-color: rgba(255, 82, 82, 0.1);
+}
+
+.cart-bar-actions {
+    padding-top: 10px;
+}
+
+/* ESTILOS INTERNOS DEL BOTÓN WHATSAPP */
+.btn-whatsapp-send {
+    width: 100%;
+    background-color: var(--whatsapp-green);
+    color: var(--white);
+    border: none;
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.btn-whatsapp-send:hover {
+    background-color: #1ebea5; /* Un verde un poco más oscuro al pasar el mouse */
+}
+
+.btn-whatsapp-send:active {
+    transform: scale(0.98);
+}
+
+/* PIE DE PÁGINA */
+footer {
+    background-color: #0b0706;
+    text-align: center;
+    padding: 30px;
+    font-size: 0.9rem;
+    color: #5c4e4a;
+}
+
+/* RESPONSIVE MÓVIL */
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 75px;
+        flex-direction: column;
+        background-color: rgba(18, 12, 10, 0.98);
+        width: 100%;
+        height: calc(100vh - 75px);
+        text-align: center;
+        transition: 0.3s;
+        padding-top: 40px;
+    }
+
+    .nav-menu.active { left: 0; }
+    .nav-menu a { margin: 20px 0; font-size: 1.2rem; display: block; }
+    .menu-toggle { display: flex; }
+    
+    .menu-toggle.open .bar:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
+    .menu-toggle.open .bar:nth-child(2) { opacity: 0; }
+    .menu-toggle.open .bar:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+
+    .menu-header h1 { font-size: 2.5rem; }
+    
+    /* Adaptación del header de la barra en pantallas pequeñas */
+    .cart-bar-header {
+        font-size: 0.95rem;
+    }
+}

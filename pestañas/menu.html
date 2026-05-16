@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Especial - La Parrilla</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/stylemenu.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">🔥 LA PARRILLA</div>
+        <button class="menu-toggle" id="mobile-menu" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <nav class="nav-menu" id="nav-links">
+            <a href="index.html">INICIO</a>
+            <a href="index.html#nosotros">NOSOTROS</a>
+            <a href="menu.html" class="active">MENU 🍽️</a>
+            <a href="index.html#resenas">RESEÑAS</a>
+        </nav>
+    </header>
+
+    <section class="menu-header">
+        <h1 class="animate-title">Nuestro <span class="highlight">Menú</span></h1>
+        <p class="animate-subtitle">Selecciona tus platillos favoritos asados al carbón y arma tu pedido directo para WhatsApp.</p>
+    </section>
+
+    <main class="menu-container">
+        
+        <h2 class="category-title">🔥 Especialidades a la Parrilla</h2>
+        <div class="menu-grid">
+            
+            <div class="menu-item-card" data-id="1" data-name="Hamburguesa Premium con Tocino" data-price="150">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" alt="Hamburguesa Premium">
+                    <span class="price-tag">C$150</span>
+                </div>
+                <div class="card-info">
+                    <h3>Hamburguesa Premium</h3>
+                    <p>Pan brioche artesanal, 150g de carne premium al carbón, queso cheddar fundido, tocino crujiente y aderezo especial de la casa.</p>
+                    <button class="btn-add-cart">Agregar al Pedido ➕</button>
+                </div>
+            </div>
+
+            <div class="menu-item-card" data-id="2" data-name="Hamburguesa Clásica con Queso" data-price="120">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=500&q=80" alt="Hamburguesa Clásica">
+                    <span class="price-tag">C$120</span>
+                </div>
+                <div class="card-info">
+                    <h3>Hamburguesa Clásica</h3>
+                    <p>Pan con ajonjolí, jugosa torta de res hecha a la parrilla, doble queso americano, lechuga, tomate y salsa barbacoa.</p>
+                    <button class="btn-add-cart">Agregar al Pedido ➕</button>
+                </div>
+            </div>
+
+            <div class="menu-item-card" data-id="3" data-name="Servicio de Fritanga Tradicional" data-price="180">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80" alt="Fritanga Tradicional">
+                    <span class="price-tag">C$180</span>
+                </div>
+                <div class="card-info">
+                    <h3>Fritanga Tradicional</h3>
+                    <p>Corte selecto de carne de res asada al carbón, gallopinto, maduro frito, una tajada de queso frito y ensalada de repollo fresca.</p>
+                    <button class="btn-add-cart">Agregar al Pedido ➕</button>
+                </div>
+            </div>
+
+            <div class="menu-item-card" data-id="4" data-name="Fritanga Especial con Tajadas" data-price="160">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=500&q=80" alt="Fritanga 2">
+                    <span class="price-tag">C$160</span>
+                </div>
+                <div class="card-info">
+                    <h3>Fritanga Especial (Tajadas)</h3>
+                    <p>Carne asada de cerdo o res sobre una cama crujiente de tajadas verdes de plátano, gallopinto, ensalada y chimichurri casero.</p>
+                    <button class="btn-add-cart">Agregar al Pedido ➕</button>
+                </div>
+            </div>
+
+        </div>
+
+        <h2 class="category-title" style="margin-top: 60px;">🍹 Bebidas Heladas</h2>
+        <div class="menu-grid">
+            <div class="menu-item-card" data-id="5" data-name="Cacao con Leche Tradicional" data-price="40">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=500&q=80" alt="Cacao con Leche">
+                    <span class="price-tag">C$40</span>
+                </div>
+                <div class="card-info">
+                    <h3>Cacao con Leche</h3>
+                    <p>Elaborado artesanalmente, bien frío, espeso y con el toque auténtico nicaragüense.</p>
+                    <button class="btn-add-cart">Agregar al Pedido ➕</button>
+                </div>
+            </div>
+
+            <div class="menu-item-card" data-id="6" data-name="Gaseosa Helada" data-price="35">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=80" alt="Gaseosa">
+                    <span class="price-tag">C$35</span>
+                </div>
+                <div class="card-info">
+                    <h3>Gaseosa en Botella</h3>
+                    <p>Coca-Cola o Milca bien helada para acompañar tu asado al carbón de la mejor manera.</p>
+                    <button class="btn-add-cart">Agregar al Pedido ➕</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<div class="cart-floating-bar" id="cart-bar">
+        <div class="cart-wrapper-inner">
+            
+            <div class="cart-bar-header" id="cart-header-trigger">
+                <div class="cart-info-text">
+                    <span class="cart-count" id="cart-count">0</span> productos seleccionados — 
+                    <strong>Total: C$<span id="cart-total">0</span></strong>
+                </div>
+                <span class="arrow-icon" id="cart-arrow">▲</span>
+            </div>
+
+            <div class="cart-detail-dropdown" id="cart-dropdown">
+                <ul class="cart-items-list" id="cart-items-list">
+                    </ul>
+            </div>
+
+            <div class="cart-bar-actions">
+                <button class="btn-whatsapp-send" id="send-whatsapp">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.93 0c3.165.001 6.14 1.233 8.377 3.469 2.237 2.235 3.469 5.211 3.469 8.378 0 6.582-5.337 11.93-11.87 11.93-2.01-.001-3.987-.51-5.742-1.48L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.405 0 9.74-4.337 9.74-9.74 0-2.602-1.012-5.05-2.85-6.89C16.365 2.136 13.917 1.12 11.314 1.12c-5.404 0-9.74 4.337-9.74 9.74-.001 1.637.49 3.23 1.47 4.708l-.993 3.627 3.714-.974z"/>
+                    </svg>
+                    Enviar Pedido por WhatsApp
+                </button>
+            </div>
+
+        </div>
+    </div>
+    <footer>
+        <p>© 2026 La Parrilla. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="../js/scriptmenu.js"></script>
+</body>
+</html>
