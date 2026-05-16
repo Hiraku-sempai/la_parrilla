@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 3) LÓGICA DEL CARRITO CON EDICIÓN Y DETALLE
     // ==========================================
     let cart = {};
-    const numberWhatsApp = "+50588888888"; // Reemplaza por el número real
+    const numberWhatsApp = "+50587485885"; // Reemplaza por el número real
 
     const cartBar = document.getElementById("cart-bar");
     const cartCountEl = document.getElementById("cart-count");
